@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="post container">
+  <header class="post-header">
+    <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+    {% if page.cover %}
+      <figure class="post-cover-wrap">
+        <img class="post-cover" src="{{ page.cover | relative_url }}" alt="Cover for {{ page.title }}" />
+      </figure>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <ul class="tag-list">
+        {% for tag in page.tags %}
+          <li><a href="{{ '/tags/#' | append: tag | slugify | relative_url }}">#{{ tag }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+
+  <section class="post-content">
+    {{ content }}
+  </section>
+
+  <nav class="post-nav">
+    {% if page.previous.url %}
+      <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
+    {% endif %}
+    {% if page.next.url %}
+      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
+    {% endif %}
+  </nav>
+</article>

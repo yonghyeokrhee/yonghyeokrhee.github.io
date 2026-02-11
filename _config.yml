@@ -1,0 +1,30 @@
+title: "Mylog"
+description: "A thoughtful blog on learning, craft, and systems."
+url: "https://YOUR_GITHUB_USERNAME.github.io"
+baseurl: ""
+lang: "en"
+timezone: "America/Los_Angeles"
+author:
+  name: "Yong"
+  bio: "Writing notes on engineering and life."
+  avatar: "/assets/images/avatar-placeholder.svg"
+
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+collections:
+  pages:
+    output: true
+
+exclude:
+  - README.md
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - .bundle/
