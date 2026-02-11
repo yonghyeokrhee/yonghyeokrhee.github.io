@@ -1,35 +1,126 @@
 ---
 layout: default
 ---
-<article class="post container">
-  <header class="post-header">
-    <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
-    <h1>{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
-    {% if page.cover %}
+{% capture rendered_content %}{{ content }}{% endcapture %}
+{% assign cover_image = page.cover | default: "" | strip %}
+{% if cover_image == "" %}
+  {% assign content_parts = rendered_content | split: '<img' %}
+  {% if content_parts.size > 1 %}
+    {% assign first_img_tag = content_parts[1] %}
+    {% assign src_parts = first_img_tag | split: 'src="' %}
+    {% if src_parts.size > 1 %}
+      {% assign cover_image = src_parts[1] | split: '"' | first | strip %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+{% assign cover_src = cover_image %}
+{% if cover_image != "" %}
+  {% unless cover_image contains '://' %}
+    {% assign cover_src = cover_image | relative_url %}
+  {% endunless %}
+{% endif %}
+<div class="post-layout">
+  <article class="post">
+    <header class="post-header">
+      <p class="post-meta">
+        {{ page.date | date: "%Y년 %-m월 %-d일" }}
+        {% assign words = page.content | number_of_words %}
+        {% assign minutes = words | divided_by: 200 %}
+        {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+        &bull; {{ minutes }} min read
+        {% if page.tags and page.tags.size > 0 %}
+          {% for tag in page.tags %}
+            &bull; <a href="{{ '/tags/#' | append: tag | slugify | relative_url }}">{{ tag }}</a>
+          {% endfor %}
+        {% endif %}
+      </p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="post-description">{{ page.description }}</p>
+      {% endif %}
+      <section class="post-toc post-toc-inline" data-toc-inline hidden>
+        <p class="post-toc-title">Contents</p>
+        <ol class="post-toc-list"></ol>
+      </section>
+    </header>
+
+    {% if cover_src != "" %}
       <figure class="post-cover-wrap">
-        <img class="post-cover" src="{{ page.cover | relative_url }}" alt="Cover for {{ page.title }}" />
+        <img class="post-cover" src="{{ cover_src }}" alt="{{ page.title }}" />
       </figure>
     {% endif %}
-    {% if page.tags and page.tags.size > 0 %}
-      <ul class="tag-list">
-        {% for tag in page.tags %}
-          <li><a href="{{ '/tags/#' | append: tag | slugify | relative_url }}">#{{ tag }}</a></li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  </header>
 
-  <section class="post-content">
-    {{ content }}
-  </section>
+    <section class="post-content" data-post-content>
+      {{ rendered_content }}
+    </section>
 
-  <nav class="post-nav">
-    {% if page.previous.url %}
-      <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
-    {% endif %}
-    {% if page.next.url %}
-      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
-    {% endif %}
-  </nav>
-</article>
+    <nav class="post-nav">
+      {% if page.previous.url %}
+        <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+      {% endif %}
+      {% if page.next.url %}
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+      {% endif %}
+    </nav>
+  </article>
+
+  <aside class="post-sidebar-toc" data-toc-sidebar hidden>
+    <p class="post-toc-title">Contents</p>
+    <ol class="post-toc-list"></ol>
+  </aside>
+</div>
+
+<script>
+  (function () {
+    var content = document.querySelector('[data-post-content]');
+    if (!content) return;
+
+    var headings = Array.prototype.slice.call(content.querySelectorAll('h2, h3'));
+    if (!headings.length) return;
+
+    var inlineToc = document.querySelector('[data-toc-inline]');
+    var sideToc = document.querySelector('[data-toc-sidebar]');
+    var slugCounts = {};
+
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\u3131-\uD79D\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
+    }
+
+    function ensureId(heading) {
+      if (heading.id) return heading.id;
+      var base = slugify(heading.textContent || 'section') || 'section';
+      var count = slugCounts[base] || 0;
+      slugCounts[base] = count + 1;
+      var id = count ? base + '-' + count : base;
+      heading.id = id;
+      return id;
+    }
+
+    function buildList(target) {
+      if (!target) return;
+      var list = target.querySelector('.post-toc-list');
+      if (!list) return;
+
+      headings.forEach(function (heading) {
+        var item = document.createElement('li');
+        item.className = 'toc-level-' + heading.tagName.toLowerCase();
+
+        var link = document.createElement('a');
+        link.href = '#' + ensureId(heading);
+        link.textContent = heading.textContent;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+
+      target.hidden = false;
+    }
+
+    buildList(inlineToc);
+    buildList(sideToc);
+  })();
+</script>

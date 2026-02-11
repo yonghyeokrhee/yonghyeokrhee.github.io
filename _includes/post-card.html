@@ -1,21 +1,11 @@
 {% assign post_item = include.post %}
-{% if include.style == "featured" %}
-<article class="post-card post-card-featured">
-  {% if post_item.cover %}
-    <a href="{{ post_item.url | relative_url }}"><img src="{{ post_item.cover | relative_url }}" alt="Cover for {{ post_item.title }}" /></a>
-  {% endif %}
-  <div class="card-body">
-    <p class="post-meta">{{ post_item.date | date: "%b %-d, %Y" }}</p>
-    <h3><a href="{{ post_item.url | relative_url }}">{{ post_item.title }}</a></h3>
-    <p>{{ post_item.description }}</p>
-  </div>
-</article>
-{% else %}
 <article class="post-card post-card-list">
   <div class="card-body">
-    <p class="post-meta">{{ post_item.date | date: "%b %-d, %Y" }}</p>
+    <p class="post-meta">{{ post_item.date | date: "%y-%m-%d" }}</p>
     <h3><a href="{{ post_item.url | relative_url }}">{{ post_item.title }}</a></h3>
-    <p>{{ post_item.description }}</p>
+    {% assign words = post_item.content | number_of_words %}
+    {% assign minutes = words | divided_by: 200 %}
+    {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+    <span class="post-read-time">{{ minutes }} min read</span>
   </div>
 </article>
-{% endif %}
