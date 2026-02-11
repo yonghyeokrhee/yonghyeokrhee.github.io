@@ -375,11 +375,46 @@ img {
   overflow-x: auto;
   border-radius: 4px;
   margin: 1.5rem 0;
+  font: 500 14px/1.55 "Fira Code", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  border: 1px solid #ececec;
 }
 
 .post-content pre code {
   background: none;
   padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.post-content .highlight {
+  background: #f5f5f5;
+}
+
+.post-content .highlight .k,
+.post-content .highlight .kd,
+.post-content .highlight .kn {
+  color: #9a3412;
+}
+
+.post-content .highlight .s,
+.post-content .highlight .s2 {
+  color: #065f46;
+}
+
+.post-content .highlight .mi,
+.post-content .highlight .m {
+  color: #1d4ed8;
+}
+
+.post-content .highlight .nf,
+.post-content .highlight .nl {
+  color: #7c3aed;
+}
+
+.post-content .highlight .c,
+.post-content .highlight .c1 {
+  color: #6b7280;
+  font-style: italic;
 }
 
 .post-content img {
