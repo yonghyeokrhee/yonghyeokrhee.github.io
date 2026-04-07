@@ -26,19 +26,59 @@ featured: false
 
 ---
 
+## CONTENTS
+
+1. 핵심 아이디어: “자동화”가 아니라 “운영 루프”
+2. 메인 Coordinator: 똑게
+3. 하위 agent 팀 구조
+   1. Product KPI Lead
+   2. Business KPI Lead
+   3. Dev Lead
+   4. CS Lead
+4. 실제로 돌아가는 loop 구조
+   1. 메인 제작 루프
+   2. Deep analytics loop
+   3. Recovery / remake loop
+5. 제작 파이프라인
+   1. shorts-naive
+   2. shorts-video
+   3. shorts-factory
+6. 왜 memory가 중요했나
+   1. memory/YYYY-MM-DD.md
+   2. MEMORY.md
+   3. factory.db
+   4. topic queue / reports
+7. 설정 파일들은 무슨 역할을 하나
+   - AGENTS.md
+   - SOUL.md
+   - TOOLS.md
+   - HEARTBEAT.md
+   - IDENTITY.md
+   - USER.md
+8. 운영하면서 바뀐 규칙들
+9. 실제로 어떤 콘텐츠가 잘 됐나
+   - 잘 된 유형
+   - 잘 안 된 유형
+10. 가장 인상적인 부분
+11. 지금 기준으로 한 줄 요약
+12. 앞으로 더 해보고 싶은 것
+13. 마무리
+
+---
+
 ## 1. 핵심 아이디어: "자동화"가 아니라 "운영 루프"
 
 이 시스템의 목적은 단순히 영상을 만드는 것이 아니다.
 
 진짜 목적은 아래 루프를 계속 반복하는 것이다.
 
-1. 주제 선정
-2. 영상 제작
-3. YouTube 업로드
-4. 조회수/좋아요/댓글 수집
-5. 성과 분석
-6. 개선점 반영
-7. 필요 시 리메이크
+- 주제 선정
+- 영상 제작
+- YouTube 업로드
+- 조회수/좋아요/댓글 수집
+- 성과 분석
+- 개선점 반영
+- 필요 시 리메이크
 
 즉, 핵심은 제작 그 자체보다 **분석과 수정이 들어간 반복 운영 루프**다.
 
@@ -385,9 +425,9 @@ Shorts Factory에서는:
 
 그리고 이 시스템이 굴러가는 이유는 세 가지다.
 
-1. 파일과 DB에 남는 기억
-2. 반복 실행되는 cron loop
-3. 사용자의 피드백을 실제 운영 규칙으로 바꾸는 구조
+- 파일과 DB에 남는 기억
+- 반복 실행되는 cron loop
+- 사용자의 피드백을 실제 운영 규칙으로 바꾸는 구조
 
 이 세 가지가 합쳐지니까, 그냥 “명령을 기다리는 챗봇”이 아니라 **작업을 계속 이어가는 운영자** 같은 성격이 생겼다.
 
@@ -406,7 +446,7 @@ Shorts Factory에서는:
 
 ---
 
-## 마무리
+## 13. 마무리
 
 이번 작업에서 제일 크게 배운 건 이것이다.
 
