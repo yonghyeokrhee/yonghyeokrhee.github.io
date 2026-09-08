@@ -1,11 +1,11 @@
 <header class="site-header">
   <div class="nav-wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+    <nav aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-        <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
-        <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a></li>
+        <li><a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>Tags</a></li>
       </ul>
     </nav>
   </div>

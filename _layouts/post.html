@@ -30,7 +30,7 @@ layout: default
         &bull; {{ minutes }} min read
         {% if page.tags and page.tags.size > 0 %}
           {% for tag in page.tags %}
-            &bull; <a href="{{ '/tags/#' | append: tag | slugify | relative_url }}">{{ tag }}</a>
+            &bull; <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
           {% endfor %}
         {% endif %}
       </p>

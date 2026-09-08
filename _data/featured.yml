@@ -1,0 +1,26 @@
+# Ordered editorial selection. Jekyll resolves each existing post slug to its URL.
+- slug: meta-coordinator-agent-build-log
+  label: AI agents / Open source
+  title: An open-source agent for operational triage
+  summary: Building a reusable OpenClaw workspace that separates facts from guesses, makes ownership explicit, and tracks follow-up through a simple state machine.
+  project_url: https://github.com/yonghyeokrhee/meta-coordinator-agent-template
+  project_label: GitHub template
+
+- slug: openclaw-shorts-factory-agent-architecture
+  label: Multi-agent systems / Operating experiment
+  title: Operating a multi-agent workflow
+  summary: What running Shorts Factory taught me about coordination, scheduled execution, persistent memory, feedback, and recovery loops.
+
+- slug: velog-cab1a04e
+  label: Data infrastructure / AWS
+  title: When Hive partitioning stops scaling
+  summary: Investigating partition growth in an AWS data lake, comparing Hive and Iceberg queries, and connecting Iceberg tables to Glue Spark.
+  related_slug: velog-7ee7f890
+  related_label: 'Experiment: Iceberg concurrent writers'
+
+- slug: velog-12f72a82
+  label: Applied machine learning
+  title: From customer segments to churn models
+  summary: Combining RFM segmentation and probabilistic churn modeling, with lessons from a subscriber retention project and a public-data notebook.
+  project_url: https://github.com/yonghyeokrhee/churn_prediction/blob/main/churn_prediction.ipynb
+  project_label: Notebook

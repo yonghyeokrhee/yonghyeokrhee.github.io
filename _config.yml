@@ -1,13 +1,14 @@
-title: "Mylog"
-description: "A thoughtful blog on learning, craft, and systems."
+title: "Yong Hyeok Rhee"
+description: "Production AI Systems — AI agents, ML systems, and data infrastructure from first-hand engineering experience."
 url: "https://yonghyeokrhee.github.io"
 baseurl: ""
 lang: "en"
 timezone: "America/Los_Angeles"
 author:
-  name: "Yong"
-  bio: "Writing notes on engineering and life."
-  avatar: "/assets/images/avatar-placeholder.svg"
+  name: "Yong Hyeok Rhee"
+  bio: "Building AI agents, ML systems, and data infrastructure from first-hand engineering experience."
+  github: "https://github.com/yonghyeokrhee"
+  linkedin: "https://www.linkedin.com/in/yong/"
 
 permalink: /:year/:month/:day/:title/
 

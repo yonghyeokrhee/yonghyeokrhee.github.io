@@ -1,8 +1,11 @@
-<section class="hero-wrap">
-  {% if site.author.avatar %}
-    <img class="hero-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" />
-  {% endif %}
-  <div class="hero-bio">
-    {{ site.author.bio }}
-  </div>
+<section class="hero-wrap" aria-labelledby="positioning">
+  <p class="hero-role">AI/ML engineer &amp; technical lead</p>
+  <h1 id="positioning">Production AI Systems</h1>
+  <p class="hero-bio">{{ site.author.bio }}</p>
+  <p class="hero-context">My background is in production recommendation systems and AWS data infrastructure. My current focus is bringing that systems experience to AI agents.</p>
+  <ul class="profile-links" aria-label="Profile links">
+    <li><a href="{{ site.author.github }}">GitHub <span aria-hidden="true">↗</span></a></li>
+    <li><a href="{{ site.author.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a></li>
+    <li><a href="{{ '/about/' | relative_url }}">About me <span aria-hidden="true">→</span></a></li>
+  </ul>
 </section>

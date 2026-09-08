@@ -1,12 +1,74 @@
 ---
 layout: default
 ---
-{% include hero.html %}
+<div class="home">
+  {% include hero.html %}
 
-<section class="section-latest">
-  <div class="post-list">
-    {% for post in site.posts %}
-      {% include post-card.html post=post style="list" %}
-    {% endfor %}
-  </div>
-</section>
+  <section class="home-section" aria-labelledby="featured-work">
+    <div class="section-heading">
+      <h2 id="featured-work">Featured Work</h2>
+      <p>Selected systems, investigations, and experiments.</p>
+    </div>
+    <div class="featured-grid">
+      {% for work in site.data.featured %}
+        {% assign post = site.posts | where: "slug", work.slug | first %}
+        {% if post %}
+          <article class="featured-work">
+            <p class="work-label">{{ work.label }}</p>
+            <h3><a href="{{ post.url | relative_url }}">{{ work.title }}</a></h3>
+            <p class="work-summary">{{ work.summary }}</p>
+            <div class="work-links">
+              <a href="{{ post.url | relative_url }}" aria-label="Read {{ work.title | escape }} (in Korean)">Read article <span lang="ko">(한국어)</span> <span aria-hidden="true">→</span></a>
+              {% if work.project_url %}
+                <a href="{{ work.project_url }}">{{ work.project_label }} <span aria-hidden="true">↗</span></a>
+              {% endif %}
+            </div>
+            {% if work.related_slug %}
+              {% assign related = site.posts | where: "slug", work.related_slug | first %}
+              {% if related %}
+                <p class="related-work"><a href="{{ related.url | relative_url }}">{{ work.related_label }} <span aria-hidden="true">→</span></a></p>
+              {% endif %}
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="recent-writing">
+    <div class="section-heading">
+      <h2 id="recent-writing">Recent Writing</h2>
+      <a href="{{ '/archive/' | relative_url }}">All writing <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="recent-list">
+      {% for post in site.posts limit:4 %}
+        <li>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <a href="{{ post.url | relative_url }}" lang="{{ post.lang | default: 'ko' }}">{{ post.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="archive-note">Technical notes, coding exercises, retrospectives, and personal essays live in the <a href="{{ '/archive/' | relative_url }}">full archive</a>.</p>
+  </section>
+
+  <section class="home-section" aria-labelledby="expertise">
+    <div class="section-heading">
+      <h2 id="expertise">Expertise &amp; Topics</h2>
+      <a href="{{ '/tags/' | relative_url }}">Browse tags <span aria-hidden="true">→</span></a>
+    </div>
+    <dl class="expertise-list">
+      <div><dt><a href="{{ '/tags/' | relative_url }}#agent">Production AI / Agents</a></dt><dd>Orchestration, state, handoffs, and recovery</dd></div>
+      <div><dt><a href="{{ '/tags/' | relative_url }}#mlflow">Machine Learning Systems</a></dt><dd>Model deployment, MLOps, and operational tooling</dd></div>
+      <div><dt><a href="{{ '/about/' | relative_url }}#recommendation-systems-and-mlops">Recommendation / Personalization</a></dt><dd>Recommendation services and customer modeling</dd></div>
+      <div><dt><a href="{{ '/tags/' | relative_url }}#iceberg">Data Infrastructure</a></dt><dd>Data lakes, Spark, and table formats</dd></div>
+      <div><dt><a href="{{ '/tags/' | relative_url }}#glue">AWS / Cloud</a></dt><dd>SageMaker, S3, Athena, and Glue</dd></div>
+    </dl>
+  </section>
+
+  <section class="home-section about-preview" aria-labelledby="about-yong">
+    <h2 id="about-yong">About Yong</h2>
+    <p>I'm Yong Hyeok Rhee. As a technical lead, I worked with a team to build and operate a recommendation service and SageMaker-based MLOps. My work spans the models, data infrastructure, and operational details needed to keep a system useful.</p>
+    <p>I write about what I build, what breaks, and what I learn along the way.</p>
+    <a href="{{ '/about/' | relative_url }}">More about my work <span aria-hidden="true">→</span></a>
+  </section>
+</div>

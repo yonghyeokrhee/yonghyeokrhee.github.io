@@ -1,69 +1,64 @@
-# Mylog (GitHub Pages + Jekyll)
+# Yong Hyeok Rhee — Production AI Systems
 
-A `stdy.blog`-inspired blog scaffold built for a GitHub user site.
+A personal engineering site built with Jekyll and the `github-pages` gem. The theme uses local Liquid templates and one CSS file; there is no external theme or JavaScript build step.
 
-## 1) Create the GitHub repository
+## Build and preview
 
-Create a repository named exactly:
-
-`<your-github-username>.github.io`
-
-## 2) Push this project
+Use Ruby 3.3 and a current Bundler. On macOS with Homebrew Ruby:
 
 ```bash
-git init
-git add .
-git commit -m "Initial Jekyll blog scaffold"
-git branch -M main
-git remote add origin git@github.com:<your-github-username>/<your-github-username>.github.io.git
-git push -u origin main
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
+export BUNDLE_VERSION=system
+export BUNDLE_FROZEN=true
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll build
+python3 -m http.server 4001 --bind 127.0.0.1 --directory _site
 ```
 
-## 3) Configure GitHub Pages
+Open `http://localhost:4001`. Rebuild after edits, or run `bundle exec jekyll build --watch` in a second terminal. This preview serves Jekyll’s generated output without adding dependencies: the legacy `jekyll serve` command requires WEBrick, which is absent from this lockfile on modern Ruby.
 
-On GitHub:
+For a production build:
 
-- `Settings` -> `Pages`
-- `Build and deployment` -> `Source`: `Deploy from a branch`
-- Branch: `main` / folder: `/ (root)`
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+```
 
-Then your site will be served at:
+Dependency versions remain in `Gemfile.lock`. `BUNDLE_VERSION=system` avoids switching to the legacy Bundler recorded in that file. Local gems, Bundler settings, and generated output are ignored by Git.
 
-`https://<your-github-username>.github.io`
+## GitHub Pages deployment
 
-## 4) Update placeholders
+The workflow is unchanged: GitHub Pages builds `main` from the repository root using its standard Jekyll build. No custom Action, hosting service, or framework migration is needed.
 
-- `_config.yml`: set `url` to your GitHub Pages URL
-- `_includes/footer.html`: replace `YOUR_GITHUB_USERNAME` in the GitHub link
+## Maintain the homepage
 
-## 5) Write posts
+- `_data/featured.yml`: the ordered selection of four featured articles. Each entry points to an existing post's `slug`; Jekyll supplies the URL. Edit the title, summary, optional project link, or related experiment here. The About page reuses the selection.
+- `_includes/hero.html` and `_config.yml`: professional positioning and profile links.
+- `_layouts/home.html`: sections, four recent posts, topic links, and About preview.
+- `_pages/about.md`: professional summary and links to its evidence.
+- `assets/css/main.css`: the existing theme and responsive homepage styles.
 
-Add Markdown files in `_posts/` using this naming pattern:
+Featured copy describes what each article demonstrates. The longer Hive/Iceberg investigation is the primary data-systems feature; the short concurrent-writer log is a related experiment. Public-data modeling and personal agent experiments are identified as such.
 
-`YYYY-MM-DD-your-title.md`
+## Posts and archives
 
-Use front matter fields like:
+Continue adding Markdown under `_posts/` with the existing front matter:
 
 ```yaml
 ---
 layout: post
 title: "Post title"
-date: 2026-02-11 10:00:00 -0800
+date: 2026-09-08 10:00:00 +0900
 description: "One-line summary"
-tags: [tag1, tag2]
-category: "Notes"
-cover: "/assets/images/cover-1.svg"
-featured: false
+tags: [agent, automation]
+category: "AI"
 ---
 ```
 
-## Local preview notes
+Every post appears at `/archive/` and in `/tags/`. Historical `featured` fields are retained; homepage curation is controlled only by `_data/featured.yml`.
 
-This environment has Ruby `2.6.10`, while current `github-pages` dependency resolution pulls gems requiring Ruby `>= 3.0`, so local preview here failed.
+Keep the existing permalink and `America/Los_Angeles` timezone: changing them can shift date-based URLs. Link to posts with Jekyll's `post_url` tag using the source filename, or `post.url | relative_url` in Liquid; do not infer published dates from filenames.
 
-If you want local preview on your machine, install Ruby 3.1+ and run:
+## Content evidence
 
-```bash
-bundle install
-bundle exec jekyll serve
-```
+The About page links to first-hand sources for technical leadership, recommendation/MLOps work, AWS data systems, and customer modeling. It does not infer employers from interview posts or claim enterprise adoption for personal experiments. The LinkedIn URL is corroborated by the profile's links to this blog and the `yonghyeokrhee` GitHub account.

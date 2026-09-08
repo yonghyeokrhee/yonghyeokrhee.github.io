@@ -1,15 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap');
-
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --ink: #333333;
-  --muted: #999999;
-  --line: #e6e6e6;
+  --ink: #202a34;
+  --muted: #626c76;
+  --line: #dce1e6;
   --accent: #111111;
   --max: 720px;
-  --wide: 1200px;
-  --font: 'Mulish', -apple-system, 'system-ui', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --wide: 1040px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -80,31 +78,6 @@ img {
 
 .nav-list a {
   text-decoration: none;
-}
-
-/* ── Hero / Author Bio ── */
-.hero-wrap {
-  text-align: center;
-  padding: 3rem 1rem 2rem;
-  max-width: var(--wide);
-  margin: 0 auto;
-}
-
-.hero-avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 1rem;
-}
-
-.hero-bio {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--ink);
-  max-width: 500px;
-  margin: 0 auto;
 }
 
 .post-card {
@@ -595,5 +568,316 @@ img {
 
   .brand {
     font-size: 18px;
+  }
+}
+
+/* Professional homepage;
+native Jekyll content with no client-side dependencies. */
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+.nav-wrap {
+  justify-content: space-between;
+}
+
+.nav-list a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.home {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 36px 4rem;
+}
+
+.hero-wrap {
+  padding: 4rem 0 3.75rem;
+  max-width: 780px;
+}
+
+.hero-role, .work-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+}
+
+.hero-role {
+  letter-spacing: 0.025em;
+}
+
+.hero-wrap h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0 0 1.3rem;
+}
+
+.hero-bio {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 680px;
+}
+
+.hero-context {
+  color: var(--muted);
+  max-width: 680px;
+  margin: 1rem 0 1.5rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.profile-links a, .work-links a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.home-section + .home-section {
+  margin-top: 3.5rem;
+}
+
+.home-section h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.4rem;
+}
+
+.section-heading p, .section-heading > a {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+
+.featured-work {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+.featured-work h3 {
+  font-size: 1.4rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 0 0 0.8rem;
+}
+
+.work-summary {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.related-work {
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+}
+
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-list li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recent-list time {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.recent-list a {
+  overflow-wrap: anywhere;
+}
+
+.archive-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+.archive-note a, .page-content a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.expertise-list {
+  margin: 0;
+}
+
+.expertise-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.expertise-list dt {
+  font-weight: 600;
+}
+
+.expertise-list dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.about-preview {
+  max-width: 720px;
+}
+
+.about-preview p {
+  margin: 1rem 0;
+}
+
+.about-preview > a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+.home a:hover, .page-content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page-content {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.page-content h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  margin: 2.5rem 0 0.8rem;
+  line-height: 1.3;
+}
+
+.page-content h3 {
+  font-size: 1.125rem;
+  margin-top: 1.6rem;
+  line-height: 1.4;
+}
+
+.page-content li {
+  margin-bottom: 0.6rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 700px) {
+  .home {
+    padding: 0 1.25rem 3rem;
+  }
+  .hero-wrap {
+    padding: 2.75rem 0 3rem;
+  }
+  .hero-bio {
+    font-size: 1.2rem;
+  }
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .home-section + .home-section {
+    margin-top: 2.75rem;
+  }
+  .expertise-list > div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 0.8rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-wrap {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding: 0.75rem 0;
+  }
+  .nav-list {
+    font-size: 0.875rem;
+    gap: 1rem;
+  }
+  .brand {
+    font-size: 1.125rem;
+  }
+  .recent-list li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 }
