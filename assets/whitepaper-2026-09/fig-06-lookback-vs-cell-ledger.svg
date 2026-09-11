@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Figure 6. Wall-clock lookback versus a cell ledger for incremental processing</text>
+
+  <!-- ================= LEFT PANEL ================= -->
+  <rect x="30" y="70" width="555" height="515" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+  <text x="307" y="100" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">Wall-clock lookback</text>
+  <text x="307" y="124" text-anchor="middle" font-size="16" fill="#6b7280">updated_at &gt;= now - 2h</text>
+
+  <!-- timeline -->
+  <rect x="170" y="150" width="230" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="285" y="182" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">22h pause</text>
+  <line x1="60" y1="176" x2="170" y2="176" stroke="#1f2937" stroke-width="2"/>
+  <line x1="400" y1="176" x2="548" y2="176" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+  <circle cx="100" cy="176" r="6" fill="#2563eb"/>
+  <text x="100" y="222" text-anchor="middle" font-size="16" fill="#6b7280">last run</text>
+  <circle cx="440" cy="176" r="6" fill="#dc2626"/>
+  <text x="440" y="160" text-anchor="middle" font-size="16" fill="#6b7280">resume</text>
+  <text x="548" y="222" text-anchor="end" font-size="16" fill="#6b7280">time</text>
+
+  <!-- cascade -->
+  <line x1="440" y1="182" x2="440" y2="238" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="240" width="495" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="307" y="264" text-anchor="middle" font-size="18" fill="#1f2937">First upstream MERGE re-stamps</text>
+  <text x="307" y="288" text-anchor="middle" font-size="18" fill="#1f2937">60 days of rows (updated_at = now)</text>
+
+  <line x1="307" y1="300" x2="307" y2="318" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="320" width="495" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="307" y="344" text-anchor="middle" font-size="18" fill="#1f2937">Downstream lookback sees them all</text>
+  <text x="307" y="368" text-anchor="middle" font-size="18" fill="#1f2937">and resolves 58 dates</text>
+
+  <line x1="307" y1="380" x2="307" y2="398" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="60" y="400" width="495" height="46" rx="10" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+  <text x="307" y="431" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">Runs of 6 to 13.5 hours</text>
+
+  <!-- opposite failure -->
+  <rect x="60" y="468" width="495" height="72" rx="10" fill="#f3f4f6" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="307" y="494" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">Opposite failure</text>
+  <text x="307" y="520" text-anchor="middle" font-size="18" fill="#1f2937">pause longer than lookback: changes silently skipped</text>
+
+  <text x="307" y="568" text-anchor="middle" font-size="16" fill="#6b7280">too short: misses work; too long: reprocesses everything</text>
+
+  <!-- ================= RIGHT PANEL ================= -->
+  <rect x="615" y="70" width="555" height="515" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+  <text x="892" y="100" text-anchor="middle" font-size="20" font-weight="bold" fill="#16a34a">Cell ledger</text>
+  <text x="892" y="124" text-anchor="middle" font-size="16" fill="#6b7280">one durable row per (account x date) cell</text>
+
+  <!-- grid column labels -->
+  <text x="726" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d1</text>
+  <text x="778" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d2</text>
+  <text x="830" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d3</text>
+  <text x="882" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d4</text>
+  <text x="934" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d5</text>
+  <text x="986" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d6</text>
+  <text x="1038" y="160" text-anchor="middle" font-size="16" fill="#6b7280">d7</text>
+
+  <!-- row labels -->
+  <text x="690" y="193" text-anchor="end" font-size="16" fill="#6b7280">acct A</text>
+  <text x="690" y="229" text-anchor="end" font-size="16" fill="#6b7280">acct B</text>
+  <text x="690" y="265" text-anchor="end" font-size="16" fill="#6b7280">acct C</text>
+  <text x="690" y="301" text-anchor="end" font-size="16" fill="#6b7280">acct D</text>
+
+  <!-- row A -->
+  <rect x="702" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="754" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="806" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="858" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="910" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="962" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="1014" y="170" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <!-- row B -->
+  <rect x="702" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="754" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="806" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="858" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="910" y="206" width="48" height="32" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="962" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="1014" y="206" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <!-- row C -->
+  <rect x="702" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="754" y="242" width="48" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="806" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="858" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="910" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="962" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="1014" y="242" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <!-- row D -->
+  <rect x="702" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="754" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="806" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="858" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="910" y="278" width="48" height="32" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="962" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="1014" y="278" width="48" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+
+  <!-- annotation: only changed cells recomputed -->
+  <line x1="1062" y1="222" x2="1090" y2="222" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="1096" y="216" text-anchor="start" font-size="14" fill="#dc2626">only these</text>
+  <text x="1096" y="232" text-anchor="start" font-size="14" fill="#dc2626">recompute</text>
+
+  <!-- legend -->
+  <rect x="660" y="326" width="22" height="18" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="690" y="341" text-anchor="start" font-size="16" fill="#1f2937">loaded</text>
+  <rect x="790" y="326" width="22" height="18" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="820" y="341" text-anchor="start" font-size="16" fill="#1f2937">changed (recompute)</text>
+  <rect x="1000" y="326" width="22" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1030" y="341" text-anchor="start" font-size="16" fill="#1f2937">rebuilt</text>
+
+  <!-- ledger table -->
+  <rect x="640" y="360" width="505" height="122" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="652" y="383" text-anchor="start" font-size="16" font-weight="bold" fill="#1f2937">cell</text>
+  <text x="770" y="383" text-anchor="start" font-size="16" font-weight="bold" fill="#1f2937">source_version</text>
+  <text x="920" y="383" text-anchor="start" font-size="16" font-weight="bold" fill="#1f2937">target_version</text>
+  <text x="1070" y="383" text-anchor="start" font-size="16" font-weight="bold" fill="#1f2937">state</text>
+  <line x1="640" y1="392" x2="1145" y2="392" stroke="#6b7280" stroke-width="2"/>
+
+  <text x="652" y="416" text-anchor="start" font-size="16" fill="#1f2937">A x d3</text>
+  <text x="770" y="416" text-anchor="start" font-size="16" fill="#1f2937">v12</text>
+  <text x="920" y="416" text-anchor="start" font-size="16" fill="#1f2937">v12</text>
+  <text x="1070" y="416" text-anchor="start" font-size="16" font-weight="bold" fill="#16a34a">loaded</text>
+
+  <text x="652" y="444" text-anchor="start" font-size="16" fill="#1f2937">B x d5</text>
+  <text x="770" y="444" text-anchor="start" font-size="16" fill="#1f2937">v13</text>
+  <text x="920" y="444" text-anchor="start" font-size="16" fill="#1f2937">v12</text>
+  <text x="1070" y="444" text-anchor="start" font-size="16" font-weight="bold" fill="#dc2626">changed</text>
+
+  <text x="652" y="472" text-anchor="start" font-size="16" fill="#1f2937">C x d2</text>
+  <text x="770" y="472" text-anchor="start" font-size="16" fill="#1f2937">v13</text>
+  <text x="920" y="472" text-anchor="start" font-size="16" fill="#1f2937">v13</text>
+  <text x="1070" y="472" text-anchor="start" font-size="16" font-weight="bold" fill="#2563eb">rebuilt</text>
+
+  <!-- note -->
+  <rect x="640" y="498" width="505" height="72" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="892" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#16a34a">No age-out: pause length does not matter</text>
+  <text x="892" y="551" text-anchor="middle" font-size="16" fill="#1f2937">recompute where source_version &gt; target_version</text>
+
+  <!-- ================= LESSON ================= -->
+  <rect x="30" y="602" width="1140" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="637" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Lesson: define "what changed" as a durable record per cell, not as a time window.</text>
+</svg>

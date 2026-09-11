@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <marker id="arrow-ink" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1f2937">
+    <!-- Title -->
+    <text x="600" y="40" font-size="26" font-weight="bold" text-anchor="middle">Figure 8. AI-assisted engineering workflow, before and after the incidents</text>
+
+    <!-- ================= BEFORE ================= -->
+    <rect x="40" y="62" width="1120" height="206" rx="10" fill="#f3f4f6" stroke="none"/>
+    <text x="70" y="90" font-size="18" font-weight="bold" fill="#dc2626">BEFORE</text>
+    <text x="160" y="90" font-size="16" fill="#6b7280">one pass from prompt to production, no explicit gate</text>
+
+    <!-- Before boxes: y=104 h=72, x=70+i*180, w=150 -->
+    <rect x="70" y="104" width="150" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="145" y="146" font-size="16" text-anchor="middle">chat prompt</text>
+
+    <rect x="250" y="104" width="150" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="325" y="126" font-size="16" text-anchor="middle">agent writes</text>
+    <text x="325" y="145" font-size="16" text-anchor="middle">code + plan</text>
+    <text x="325" y="164" font-size="16" text-anchor="middle">in one pass</text>
+
+    <rect x="430" y="104" width="150" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="505" y="146" font-size="16" text-anchor="middle">human skims</text>
+
+    <rect x="610" y="104" width="150" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="685" y="146" font-size="16" text-anchor="middle">merge</text>
+
+    <rect x="790" y="104" width="150" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="865" y="146" font-size="16" text-anchor="middle">deploy</text>
+
+    <rect x="970" y="104" width="150" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="1045" y="135" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">production</text>
+    <text x="1045" y="155" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">incident</text>
+
+    <!-- Before arrows at y=140 -->
+    <line x1="222" y1="140" x2="248" y2="140" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="402" y1="140" x2="428" y2="140" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="582" y1="140" x2="608" y2="140" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="762" y1="140" x2="788" y2="140" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="942" y1="140" x2="968" y2="140" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Before failure annotations: y=204 h=52 -->
+    <line x1="325" y1="176" x2="325" y2="204" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="190" y="204" width="270" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="325" y="224" font-size="16" fill="#dc2626" text-anchor="middle">success criteria =</text>
+    <text x="325" y="244" font-size="16" fill="#dc2626" text-anchor="middle">infra metrics only</text>
+
+    <line x1="505" y1="176" x2="615" y2="204" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="480" y="204" width="270" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="615" y="224" font-size="16" fill="#dc2626" text-anchor="middle">review found the bug,</text>
+    <text x="615" y="244" font-size="16" fill="#dc2626" text-anchor="middle">fix stayed partial</text>
+
+    <line x1="865" y1="176" x2="905" y2="204" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="770" y="204" width="270" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="905" y="224" font-size="16" fill="#dc2626" text-anchor="middle">agent pressed the</text>
+    <text x="905" y="244" font-size="16" fill="#dc2626" text-anchor="middle">production deploy button</text>
+
+    <!-- ================= AFTER ================= -->
+    <rect x="40" y="284" width="1120" height="356" rx="10" fill="#f3f4f6" stroke="none"/>
+    <text x="70" y="312" font-size="18" font-weight="bold" fill="#16a34a">AFTER</text>
+    <text x="150" y="312" font-size="16" fill="#6b7280">plan first, adversarial review, evidence and human gates, then monitors</text>
+
+    <!-- After boxes: y=326 h=96, x=70+i*154, w=136 -->
+    <rect x="70" y="326" width="136" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="138" y="365" font-size="16" text-anchor="middle">plan saved as</text>
+    <text x="138" y="384" font-size="16" text-anchor="middle">a dated file</text>
+
+    <rect x="224" y="326" width="136" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="292" y="365" font-size="16" text-anchor="middle">implementation</text>
+    <text x="292" y="384" font-size="16" text-anchor="middle">agent</text>
+
+    <rect x="378" y="326" width="136" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="446" y="346" font-size="16" text-anchor="middle">adversarial</text>
+    <text x="446" y="365" font-size="16" text-anchor="middle">review by a</text>
+    <text x="446" y="384" font-size="16" text-anchor="middle">second,</text>
+    <text x="446" y="403" font-size="16" text-anchor="middle">different model</text>
+
+    <rect x="532" y="326" width="136" height="96" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="600" y="365" font-size="16" font-weight="bold" fill="#16a34a" text-anchor="middle">evidence gate</text>
+    <text x="600" y="384" font-size="16" fill="#16a34a" text-anchor="middle">(4 checks)</text>
+
+    <rect x="686" y="326" width="136" height="96" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="754" y="346" font-size="16" font-weight="bold" fill="#16a34a" text-anchor="middle">human approval</text>
+    <text x="754" y="365" font-size="16" fill="#16a34a" text-anchor="middle">gate before</text>
+    <text x="754" y="384" font-size="16" fill="#16a34a" text-anchor="middle">production</text>
+    <text x="754" y="403" font-size="16" fill="#16a34a" text-anchor="middle">(explicit)</text>
+
+    <rect x="840" y="326" width="136" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="908" y="380" font-size="16" text-anchor="middle">deploy</text>
+
+    <rect x="994" y="326" width="136" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="1062" y="346" font-size="16" font-weight="bold" text-anchor="middle">monitors</text>
+    <text x="1062" y="365" font-size="16" text-anchor="middle">START/DONE</text>
+    <text x="1062" y="384" font-size="16" text-anchor="middle">symmetry,</text>
+    <text x="1062" y="403" font-size="16" text-anchor="middle">message age</text>
+
+    <!-- After arrows at y=374 -->
+    <line x1="208" y1="374" x2="222" y2="374" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="362" y1="374" x2="376" y2="374" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="516" y1="374" x2="530" y2="374" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <line x1="670" y1="374" x2="684" y2="374" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <line x1="824" y1="374" x2="838" y2="374" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <line x1="978" y1="374" x2="992" y2="374" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow-ink)"/>
+
+    <!-- After annotations: y=442 h=62 -->
+    <line x1="138" y1="422" x2="210" y2="442" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="70" y="442" width="280" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="210" y="467" font-size="16" text-anchor="middle">no fixes inside</text>
+    <text x="210" y="487" font-size="16" text-anchor="middle">investigation plans</text>
+
+    <line x1="600" y1="422" x2="600" y2="442" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,4"/>
+    <rect x="390" y="442" width="420" height="62" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <text x="600" y="467" font-size="16" text-anchor="middle">repo diff  ·  Iceberg $snapshots  ·  engine logs</text>
+    <text x="600" y="487" font-size="16" text-anchor="middle">staging replay with production-like traffic</text>
+
+    <!-- Guardrails strip: y=546 h=76 -->
+    <text x="70" y="534" font-size="16" fill="#6b7280">Guardrails around the flow</text>
+
+    <rect x="70" y="546" width="340" height="76" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+    <text x="240" y="578" font-size="16" text-anchor="middle">read-only investigation agents</text>
+    <text x="240" y="598" font-size="16" fill="#6b7280" text-anchor="middle">(tool-restricted)</text>
+
+    <rect x="430" y="546" width="340" height="76" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+    <text x="600" y="578" font-size="16" text-anchor="middle">git hooks block</text>
+    <text x="600" y="598" font-size="16" text-anchor="middle">risky operations</text>
+
+    <rect x="790" y="546" width="340" height="76" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+    <text x="960" y="578" font-size="16" text-anchor="middle">knowledge base + agent memory</text>
+    <text x="960" y="598" font-size="16" text-anchor="middle">with STALE markers instead of deletions</text>
+  </g>
+</svg>

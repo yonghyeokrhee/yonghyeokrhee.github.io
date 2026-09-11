@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="600" y="52" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Figure 1. Five designs in eleven months and what ended each one</text>
+
+  <!-- ===== Stage boxes (y 105-275) ===== -->
+  <!-- Stage 1 -->
+  <rect x="20" y="105" width="208" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="42" cy="105" r="15" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="42" y="111" text-anchor="middle" font-size="16" font-weight="bold" fill="#2563eb">1</text>
+  <text x="124" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Streaming rewrite</text>
+  <text x="124" y="173" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">(shelved)</text>
+  <text x="124" y="216" text-anchor="middle" font-size="16" fill="#6b7280">sources arrive up to</text>
+  <text x="124" y="238" text-anchor="middle" font-size="16" fill="#6b7280">10h apart</text>
+
+  <!-- Stage 2 -->
+  <rect x="258" y="105" width="208" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="280" cy="105" r="15" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="280" y="111" text-anchor="middle" font-size="16" font-weight="bold" fill="#2563eb">2</text>
+  <text x="362" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Queue fan-in</text>
+  <text x="362" y="173" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">sidecar</text>
+  <text x="362" y="216" text-anchor="middle" font-size="16" fill="#6b7280">DynamoDB counter per</text>
+  <text x="362" y="238" text-anchor="middle" font-size="16" fill="#6b7280">(account, date) cell</text>
+
+  <!-- Stage 3 -->
+  <rect x="496" y="105" width="208" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="518" cy="105" r="15" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="518" y="111" text-anchor="middle" font-size="16" font-weight="bold" fill="#2563eb">3</text>
+  <text x="600" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Synchronous</text>
+  <text x="600" y="173" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">completion gate</text>
+  <text x="600" y="216" text-anchor="middle" font-size="16" fill="#6b7280">30-min wait inside</text>
+  <text x="600" y="238" text-anchor="middle" font-size="16" fill="#6b7280">orchestrator</text>
+
+  <!-- Stage 4 -->
+  <rect x="734" y="105" width="208" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="756" cy="105" r="15" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="756" y="111" text-anchor="middle" font-size="16" font-weight="bold" fill="#2563eb">4</text>
+  <text x="838" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Medallion,</text>
+  <text x="838" y="173" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">whole-date rewrite</text>
+  <text x="838" y="216" text-anchor="middle" font-size="16" fill="#6b7280">append-only bronze,</text>
+  <text x="838" y="238" text-anchor="middle" font-size="16" fill="#6b7280">single writer</text>
+
+  <!-- Stage 5 (current) -->
+  <rect x="972" y="105" width="208" height="170" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="994" cy="105" r="15" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="994" y="111" text-anchor="middle" font-size="16" font-weight="bold" fill="#16a34a">5</text>
+  <text x="1076" y="146" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Cell-scoped</text>
+  <text x="1076" y="169" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">incremental +</text>
+  <text x="1076" y="192" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">completeness layer</text>
+  <text x="1076" y="226" text-anchor="middle" font-size="16" fill="#6b7280">cell ledger,</text>
+  <text x="1076" y="248" text-anchor="middle" font-size="16" fill="#6b7280">parity gate</text>
+
+  <!-- arrows between stages; explicit polygons duplicate the marker geometry for renderers that skip <marker> -->
+  <polygon points="245,184 257,190 245,196" fill="#2563eb"/>
+  <polygon points="483,184 495,190 483,196" fill="#2563eb"/>
+  <polygon points="721,184 733,190 721,196" fill="#2563eb"/>
+  <polygon points="959,184 971,190 959,196" fill="#2563eb"/>
+  <line x1="230" y1="190" x2="256" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="468" y1="190" x2="494" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="706" y1="190" x2="732" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="944" y1="190" x2="970" y2="190" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== "Ended by" panels (y 305-415) ===== -->
+  <rect x="20" y="305" width="208" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="124" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626" letter-spacing="1">ENDED BY</text>
+  <text x="124" y="360" text-anchor="middle" font-size="16" fill="#dc2626">no data-complete</text>
+  <text x="124" y="381" text-anchor="middle" font-size="16" fill="#dc2626">signal in a stream</text>
+
+  <rect x="258" y="305" width="208" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="362" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626" letter-spacing="1">ENDED BY</text>
+  <text x="362" y="360" text-anchor="middle" font-size="16" fill="#dc2626">queue poller semantics</text>
+  <text x="362" y="381" text-anchor="middle" font-size="16" fill="#dc2626">&#8594; 50&#215; amplification</text>
+
+  <rect x="496" y="305" width="208" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="600" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626" letter-spacing="1">ENDED BY</text>
+  <text x="600" y="356" text-anchor="middle" font-size="16" fill="#dc2626">false negatives: data</text>
+  <text x="600" y="377" text-anchor="middle" font-size="16" fill="#dc2626">loaded, orchestrator</text>
+  <text x="600" y="398" text-anchor="middle" font-size="16" fill="#dc2626">timed out</text>
+
+  <rect x="734" y="305" width="208" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="838" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626" letter-spacing="1">ENDED BY</text>
+  <text x="838" y="356" text-anchor="middle" font-size="16" fill="#dc2626">partial overwrite</text>
+  <text x="838" y="377" text-anchor="middle" font-size="16" fill="#dc2626">clobber + lookback</text>
+  <text x="838" y="398" text-anchor="middle" font-size="16" fill="#dc2626">amplifier</text>
+
+  <rect x="972" y="305" width="208" height="110" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1076" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#16a34a" letter-spacing="1">STATUS</text>
+  <text x="1076" y="360" text-anchor="middle" font-size="16" fill="#16a34a">current design,</text>
+  <text x="1076" y="381" text-anchor="middle" font-size="16" fill="#16a34a">in production</text>
+
+  <!-- connectors from stage columns to timeline -->
+  <line x1="124" y1="415" x2="124" y2="490" stroke="#6b7280" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="362" y1="415" x2="362" y2="490" stroke="#6b7280" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="600" y1="415" x2="600" y2="490" stroke="#6b7280" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="838" y1="415" x2="838" y2="490" stroke="#6b7280" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="1076" y1="415" x2="1076" y2="490" stroke="#6b7280" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- ===== Timeline ===== -->
+  <line x1="40" y1="490" x2="1160" y2="490" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="124" cy="490" r="6" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="362" cy="490" r="6" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="600" cy="490" r="6" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="838" cy="490" r="6" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="1076" cy="490" r="6" fill="#16a34a" stroke="#1f2937" stroke-width="2"/>
+  <text x="124" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Jan</text>
+  <text x="362" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Feb</text>
+  <text x="600" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Mar</text>
+  <text x="838" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">May</text>
+  <text x="1076" y="525" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Jul</text>
+  <text x="600" y="552" text-anchor="middle" font-size="16" fill="#6b7280">month each design entered service</text>
+
+  <!-- ===== Legend ===== -->
+  <rect x="330" y="592" width="26" height="18" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="366" y="607" font-size="16" fill="#1f2937">design</text>
+  <rect x="470" y="592" width="26" height="18" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="506" y="607" font-size="16" fill="#1f2937">failure that retired it</text>
+  <rect x="700" y="592" width="26" height="18" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="736" y="607" font-size="16" fill="#1f2937">current design</text>
+</svg>

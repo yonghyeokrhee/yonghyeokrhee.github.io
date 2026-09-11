@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-blue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Figure 3. How queue poller semantics turned one failure into fifty retries</text>
+
+  <!-- ===== Top row: Queue -> ESM -> Lambda ===== -->
+  <!-- SQS queue -->
+  <rect x="40" y="95" width="200" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="140" y="130" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">SQS queue</text>
+  <text x="140" y="156" text-anchor="middle" font-size="16" fill="#6b7280">batches of cells</text>
+  <rect x="95" y="172" width="26" height="16" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="127" y="172" width="26" height="16" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="159" y="172" width="26" height="16" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+
+  <line x1="240" y1="150" x2="278" y2="150" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- ESM -->
+  <rect x="280" y="80" width="460" height="160" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="300" y="108" font-size="18" font-weight="bold" fill="#1f2937">Event source mapping (ESM)</text>
+  <text x="300" y="138" font-size="16" fill="#1f2937">• 5+ pollers, each with its own batch window</text>
+  <text x="300" y="164" font-size="16" fill="#1f2937">• min. concurrency 2 → serial execution impossible</text>
+  <text x="300" y="190" font-size="16" fill="#1f2937">• no partial-batch failure reporting</text>
+  <text x="300" y="216" font-size="16" fill="#dc2626">   → one failed message re-queues the whole batch</text>
+
+  <line x1="740" y1="150" x2="778" y2="150" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Lambda -->
+  <rect x="780" y="95" width="170" height="110" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="865" y="143" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Lambda</text>
+  <text x="865" y="170" text-anchor="middle" font-size="16" fill="#6b7280">dispatcher</text>
+
+  <!-- Connector Lambda -> loop entry -->
+  <path d="M865,205 V255 H150 V280" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="168" y="276" font-size="16" fill="#6b7280">Per-invocation retry loop</text>
+
+  <!-- ===== Loop: 2 rows x 3 nodes ===== -->
+  <!-- A -->
+  <rect x="40" y="290" width="220" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="150" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Lambda calls</text>
+  <text x="150" y="342" text-anchor="middle" font-size="16" fill="#1f2937">Glue StartJobRun</text>
+  <!-- B -->
+  <rect x="300" y="290" width="220" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="410" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">Capacity rejected</text>
+  <text x="410" y="342" text-anchor="middle" font-size="16" fill="#1f2937">ConcurrentRunsExceeded</text>
+  <!-- C -->
+  <rect x="560" y="290" width="220" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="670" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">Exception</text>
+  <text x="670" y="342" text-anchor="middle" font-size="16" fill="#1f2937">whole batch marked failed</text>
+  <!-- D -->
+  <rect x="560" y="430" width="220" height="70" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="670" y="458" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Whole batch</text>
+  <text x="670" y="482" text-anchor="middle" font-size="16" fill="#1f2937">returns to queue</text>
+  <!-- E -->
+  <rect x="300" y="430" width="220" height="70" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="410" y="458" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Lambda re-invoked</text>
+  <text x="410" y="482" text-anchor="middle" font-size="16" fill="#1f2937">with the same batch</text>
+  <!-- F -->
+  <rect x="40" y="430" width="220" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="150" y="458" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">Same cells</text>
+  <text x="150" y="482" text-anchor="middle" font-size="16" fill="#1f2937">re-dispatched</text>
+
+  <!-- Loop arrows (red) -->
+  <line x1="260" y1="325" x2="298" y2="325" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="520" y1="325" x2="558" y2="325" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="670" y1="360" x2="670" y2="428" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="560" y1="465" x2="522" y2="465" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="300" y1="465" x2="262" y2="465" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <line x1="150" y1="430" x2="150" y2="362" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="410" y="400" text-anchor="middle" font-size="16" font-style="italic" fill="#dc2626">every pass re-sends the identical batch</text>
+
+  <!-- ===== Counter box ===== -->
+  <rect x="820" y="290" width="340" height="210" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="840" y="320" font-size="18" font-weight="bold" fill="#1f2937">Amplification counter</text>
+  <text x="840" y="358" font-size="22" font-weight="bold" fill="#dc2626">1 failure → up to 50</text>
+  <text x="840" y="388" font-size="22" font-weight="bold" fill="#dc2626">duplicate dispatches</text>
+  <line x1="840" y1="408" x2="1140" y2="408" stroke="#dc2626" stroke-width="2"/>
+  <text x="840" y="440" font-size="16" fill="#1f2937">72 h: 9,600 MERGE runs</text>
+  <text x="840" y="466" font-size="16" fill="#1f2937">99.7% no-op</text>
+
+  <!-- ===== Bottom note ===== -->
+  <rect x="40" y="555" width="1120" height="100" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="60" y="598" font-size="18" font-weight="bold" fill="#16a34a">Fix that</text>
+  <text x="60" y="622" font-size="18" font-weight="bold" fill="#16a34a">stuck:</text>
+  <text x="200" y="585" font-size="16" fill="#1f2937">• Report partial batch failures — only the failed message goes back to the queue.</text>
+  <text x="200" y="611" font-size="16" fill="#1f2937">• Dedupe at dispatch: N duplicate inputs → 1 job.</text>
+  <text x="200" y="637" font-size="16" fill="#1f2937">• Never put a failed input back into its own retry payload.</text>
+</svg>

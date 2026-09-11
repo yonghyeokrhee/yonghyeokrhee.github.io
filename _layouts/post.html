@@ -44,7 +44,7 @@ layout: default
       </section>
     </header>
 
-    {% if cover_src != "" %}
+    {% if cover_src != "" and page.show_cover != false %}
       <figure class="post-cover-wrap">
         <img class="post-cover" src="{{ cover_src }}" alt="{{ page.title }}" />
       </figure>

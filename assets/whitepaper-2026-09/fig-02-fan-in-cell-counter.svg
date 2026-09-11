@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="44" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2937">Figure 2. Event fan-in: counting source completions per (account, date) cell</text>
+
+  <!-- Column headers -->
+  <text x="170" y="96" text-anchor="middle" font-size="18" fill="#6b7280" letter-spacing="1">SOURCES</text>
+  <text x="600" y="96" text-anchor="middle" font-size="18" fill="#6b7280" letter-spacing="1">FAN-IN COORDINATOR</text>
+  <text x="1020" y="96" text-anchor="middle" font-size="18" fill="#6b7280" letter-spacing="1">STORAGE</text>
+  <line x1="40" y1="106" x2="1160" y2="106" stroke="#e5e7eb" stroke-width="2"/>
+
+  <!-- LEFT: sources -->
+  <rect x="40" y="120" width="260" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="170" y="155" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">hourly stats</text>
+  <text x="170" y="185" text-anchor="middle" font-size="16" fill="#6b7280">emits DONE for (A, D)</text>
+
+  <rect x="40" y="300" width="260" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="170" y="335" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">conversions</text>
+  <text x="170" y="362" text-anchor="middle" font-size="16" fill="#dc2626">arrives up to 10h later</text>
+  <text x="170" y="390" text-anchor="middle" font-size="16" fill="#6b7280">emits DONE for (A, D)</text>
+
+  <!-- DONE arrows into the queue -->
+  <path d="M300,165 L360,165 L360,150 L414,150" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="158" text-anchor="middle" font-size="14" fill="#1f2937">DONE</text>
+  <path d="M300,355 L360,355 L360,170 L414,170" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="348" text-anchor="middle" font-size="14" fill="#1f2937">DONE</text>
+
+  <!-- Cell callout -->
+  <rect x="40" y="520" width="260" height="90" rx="10" fill="#f3f4f6" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="170" y="556" text-anchor="middle" font-size="20" font-weight="bold" fill="#2563eb">cell = (account, date)</text>
+  <text x="170" y="586" text-anchor="middle" font-size="16" fill="#1f2937">the unit of completeness</text>
+
+  <!-- MIDDLE: SQS FIFO -->
+  <rect x="420" y="120" width="360" height="80" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+  <text x="600" y="152" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">SQS FIFO queue</text>
+  <text x="600" y="180" text-anchor="middle" font-size="16" fill="#6b7280">DONE events, ordered per cell</text>
+
+  <line x1="600" y1="200" x2="600" y2="228" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Lambda -->
+  <rect x="420" y="232" width="360" height="70" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="260" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Lambda</text>
+  <text x="600" y="286" text-anchor="middle" font-size="16" fill="#6b7280">increments the counter for (A, D)</text>
+
+  <line x1="600" y1="302" x2="600" y2="328" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- DynamoDB item -->
+  <rect x="420" y="332" width="360" height="150" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+  <text x="600" y="360" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">DynamoDB item</text>
+  <text x="600" y="386" text-anchor="middle" font-size="16" fill="#6b7280">key = (account A, date D)</text>
+  <text x="600" y="420" text-anchor="middle" font-size="20" fill="#1f2937">counter: <tspan fill="#6b7280">0</tspan> <tspan fill="#6b7280">→</tspan> <tspan fill="#2563eb" font-weight="bold">1</tspan> <tspan fill="#6b7280">→</tspan> <tspan fill="#16a34a" font-weight="bold">2</tspan></text>
+  <text x="600" y="448" text-anchor="middle" font-size="16" fill="#1f2937">required_count = 2</text>
+  <text x="600" y="470" text-anchor="middle" font-size="16" fill="#6b7280">TTL: item expires after the window</text>
+
+  <!-- dispatch arrow -->
+  <line x1="600" y1="482" x2="600" y2="528" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="614" y="512" font-size="16" font-weight="bold" fill="#16a34a">dispatch when counter = 2</text>
+
+  <!-- Glue job -->
+  <rect x="420" y="532" width="360" height="80" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="600" y="564" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Glue Spark job</text>
+  <text x="600" y="592" text-anchor="middle" font-size="16" fill="#1f2937">MERGE into Iceberg table</text>
+
+  <!-- write arrow to Iceberg -->
+  <line x1="780" y1="572" x2="876" y2="572" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="828" y="562" text-anchor="middle" font-size="14" fill="#16a34a">write</text>
+
+  <!-- RIGHT: note -->
+  <rect x="880" y="120" width="280" height="120" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="1020" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Why count?</text>
+  <text x="1020" y="178" text-anchor="middle" font-size="16" fill="#6b7280">The cell is written once,</text>
+  <text x="1020" y="200" text-anchor="middle" font-size="16" fill="#6b7280">only after every required</text>
+  <text x="1020" y="222" text-anchor="middle" font-size="16" fill="#6b7280">source has reported DONE.</text>
+
+  <!-- RIGHT: Iceberg table -->
+  <rect x="880" y="332" width="280" height="280" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1020" y="360" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Iceberg table</text>
+  <text x="1020" y="384" text-anchor="middle" font-size="16" fill="#6b7280">partitioned by date</text>
+  <text x="1020" y="404" text-anchor="middle" font-size="16" fill="#6b7280">and bucket(account)</text>
+
+  <!-- grid: column headers -->
+  <text x="985" y="434" text-anchor="middle" font-size="14" fill="#6b7280">b0</text>
+  <text x="1050" y="434" text-anchor="middle" font-size="14" fill="#6b7280">b1</text>
+  <text x="1115" y="434" text-anchor="middle" font-size="14" fill="#6b7280">b2</text>
+  <!-- grid: row labels -->
+  <text x="930" y="468" text-anchor="middle" font-size="14" fill="#6b7280">D-1</text>
+  <text x="930" y="513" text-anchor="middle" font-size="14" fill="#1f2937" font-weight="bold">D</text>
+  <text x="930" y="558" text-anchor="middle" font-size="14" fill="#6b7280">D+1</text>
+  <!-- grid cells -->
+  <g stroke="#6b7280" stroke-width="2" fill="#ffffff">
+    <rect x="953" y="442" width="65" height="45"/>
+    <rect x="1018" y="442" width="65" height="45"/>
+    <rect x="1083" y="442" width="65" height="45"/>
+    <rect x="953" y="487" width="65" height="45"/>
+    <rect x="1083" y="487" width="65" height="45"/>
+    <rect x="953" y="532" width="65" height="45"/>
+    <rect x="1018" y="532" width="65" height="45"/>
+    <rect x="1083" y="532" width="65" height="45"/>
+  </g>
+  <rect x="1018" y="487" width="65" height="45" fill="#2563eb" stroke="#1f2937" stroke-width="2"/>
+  <text x="1050" y="515" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">(A, D)</text>
+  <text x="1020" y="600" text-anchor="middle" font-size="14" fill="#6b7280">one cell = one MERGE target</text>
+</svg>

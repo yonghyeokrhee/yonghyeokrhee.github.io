@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="40" font-size="26" font-weight="bold" fill="#1f2937">Figure 7. Job SUCCEEDED is not the same as data loaded:</text>
+  <text x="40" y="72" font-size="26" font-weight="bold" fill="#1f2937">the signals we ended up checking</text>
+
+  <!-- Column headers -->
+  <text x="40" y="106" font-size="16" font-weight="bold" fill="#6b7280">QUESTION WE ASKED</text>
+  <text x="470" y="106" font-size="16" font-weight="bold" fill="#6b7280">CHECK WE SETTLED ON</text>
+  <text x="925" y="106" font-size="16" font-weight="bold" fill="#6b7280">WHAT IT CAUGHT</text>
+
+  <!-- Layer 1: y 118-204 -->
+  <rect x="40" y="118" width="400" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="68" cy="161" r="16" fill="#dc2626"/>
+  <text x="68" y="167" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="96" y="167" font-size="18" font-weight="bold" fill="#1f2937">Job status: SUCCEEDED?</text>
+  <line x1="442" y1="161" x2="466" y2="161" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+  <rect x="470" y="118" width="430" height="86" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="486" y="167" font-size="16" fill="#dc2626" font-weight="bold">necessary, not sufficient</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="240" y1="206" x2="240" y2="224" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+
+  <!-- Layer 2: y 226-312 -->
+  <rect x="40" y="226" width="400" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="68" cy="269" r="16" fill="#2563eb"/>
+  <text x="68" y="275" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="96" y="264" font-size="18" font-weight="bold" fill="#1f2937">Iceberg snapshot summary:</text>
+  <text x="96" y="286" font-size="18" fill="#1f2937">added/deleted files, added rows?</text>
+  <line x1="442" y1="269" x2="466" y2="269" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+  <rect x="470" y="226" width="430" height="86" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="486" y="264" font-size="16" fill="#1f2937">0 rows added on SUCCEEDED = defect signal</text>
+  <text x="486" y="286" font-size="16" fill="#1f2937">deleted &#8811; added = clobber signal</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="240" y1="314" x2="240" y2="332" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+
+  <!-- Layer 3: y 334-420 -->
+  <rect x="40" y="334" width="400" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="68" cy="377" r="16" fill="#2563eb"/>
+  <text x="68" y="383" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="96" y="372" font-size="18" font-weight="bold" fill="#1f2937">Completion marker written</text>
+  <text x="96" y="394" font-size="18" fill="#1f2937">(START/DONE symmetry)?</text>
+  <line x1="442" y1="377" x2="466" y2="377" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+  <rect x="470" y="334" width="430" height="86" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="486" y="383" font-size="16" fill="#1f2937">DONE count per day must match START count</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="240" y1="422" x2="240" y2="440" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+
+  <!-- Layer 4: y 442-528 -->
+  <rect x="40" y="442" width="400" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="68" cy="485" r="16" fill="#2563eb"/>
+  <text x="68" y="491" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="96" y="480" font-size="18" font-weight="bold" fill="#1f2937">Downstream contract satisfied</text>
+  <text x="96" y="502" font-size="18" fill="#1f2937">(marker grain the consumer reads)?</text>
+  <line x1="442" y1="485" x2="466" y2="485" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+  <rect x="470" y="442" width="430" height="86" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="486" y="480" font-size="16" fill="#1f2937">consumer read per-account markers; producer</text>
+  <text x="486" y="502" font-size="16" fill="#1f2937">wrote one 'ALL' marker &#8594; <tspan fill="#dc2626" font-weight="bold">never matched</tspan></text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="240" y1="530" x2="240" y2="548" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+
+  <!-- Layer 5: y 550-636 -->
+  <rect x="40" y="550" width="400" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="68" cy="593" r="16" fill="#16a34a"/>
+  <text x="68" y="599" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="96" y="599" font-size="18" font-weight="bold" fill="#1f2937">Parity with an independent source?</text>
+  <line x1="442" y1="593" x2="466" y2="593" stroke="#1f2937" stroke-width="2" marker-end="url(#arrowInk)"/>
+  <rect x="470" y="550" width="430" height="86" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="486" y="599" font-size="16" fill="#16a34a" font-weight="bold">row-level EXCEPT ALL, both directions</text>
+
+  <!-- Right margin: real examples -->
+  <line x1="902" y1="243" x2="923" y2="243" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <rect x="925" y="226" width="250" height="34" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="939" y="249" font-size="14" fill="#1f2937">MERGE 99.7% no-op for 72h</text>
+
+  <line x1="902" y1="289" x2="923" y2="289" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <rect x="925" y="266" width="250" height="46" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="939" y="285" font-size="14" fill="#1f2937">170k small files invisible</text>
+  <text x="939" y="303" font-size="14" fill="#1f2937">in row counts</text>
+
+  <line x1="902" y1="377" x2="923" y2="377" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <rect x="925" y="360" width="250" height="34" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="939" y="383" font-size="14" fill="#1f2937">DONE marker missing for 18 days</text>
+
+  <!-- Footnote -->
+  <text x="40" y="664" font-size="14" fill="#6b7280">Each layer answers a question the one above it cannot; a green job status alone answered none of the four below it.</text>
+</svg>

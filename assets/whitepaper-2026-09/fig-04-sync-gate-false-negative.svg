@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="46" font-size="26" font-weight="bold" fill="#1f2937">Figure 4. A synchronous completion gate produces false negatives under load</text>
+
+  <!-- Lane A -->
+  <rect x="40" y="85" width="770" height="140" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="56" y="150" font-size="18" font-weight="bold" fill="#1f2937">Orchestrator</text>
+  <text x="56" y="174" font-size="16" fill="#6b7280">(Step Functions)</text>
+
+  <!-- Lane B -->
+  <rect x="40" y="295" width="770" height="140" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="56" y="350" font-size="18" font-weight="bold" fill="#1f2937">Data path</text>
+  <text x="56" y="374" font-size="16" fill="#6b7280">(queue, Spark,</text>
+  <text x="56" y="396" font-size="16" fill="#6b7280">Iceberg commit)</text>
+
+  <!-- Time guide lines -->
+  <line x1="608" y1="85" x2="608" y2="455" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+  <line x1="736" y1="85" x2="736" y2="455" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+
+  <!-- Lane A steps -->
+  <rect x="232" y="130" width="60" height="50" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="262" y="161" font-size="16" text-anchor="middle" fill="#1f2937">start</text>
+  <line x1="292" y1="155" x2="312" y2="155" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="312" y="130" width="100" height="50" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="362" y="161" font-size="16" text-anchor="middle" fill="#1f2937">dispatch</text>
+  <line x1="412" y1="155" x2="432" y2="155" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="432" y="130" width="162" height="50" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="513" y="151" font-size="16" text-anchor="middle" fill="#1f2937">wait for callback</text>
+  <text x="513" y="171" font-size="16" text-anchor="middle" fill="#6b7280">max 30 min</text>
+
+  <!-- Red X at 30 min -->
+  <circle cx="608" cy="155" r="15" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <line x1="600" y1="147" x2="616" y2="163" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <line x1="616" y1="147" x2="600" y2="163" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <text x="632" y="150" font-size="16" font-weight="bold" fill="#dc2626">timeout at 30 min</text>
+  <text x="632" y="172" font-size="16" font-weight="bold" fill="#dc2626">execution FAILED</text>
+
+  <!-- Lane B steps -->
+  <rect x="232" y="340" width="80" height="50" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+  <text x="272" y="371" font-size="16" text-anchor="middle" fill="#1f2937">queue</text>
+  <line x1="312" y1="365" x2="332" y2="365" stroke="#1f2937" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="332" y="340" width="268" height="50" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+  <text x="466" y="361" font-size="16" text-anchor="middle" fill="#1f2937">Spark job</text>
+  <text x="466" y="381" font-size="16" text-anchor="middle" fill="#6b7280">Saturday load: 3× rows</text>
+  <line x1="600" y1="365" x2="720" y2="365" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="676" y="330" font-size="16" text-anchor="middle" fill="#6b7280">Iceberg commit</text>
+
+  <!-- Green check at ~40 min -->
+  <circle cx="736" cy="365" r="15" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <path d="M728,365 L734,371 L745,358" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="736" y="418" font-size="16" font-weight="bold" text-anchor="middle" fill="#16a34a">rows committed</text>
+
+  <!-- Bracket between lanes -->
+  <path d="M608,238 L608,260 L736,260 L736,282" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="592" y="256" font-size="16" font-weight="bold" text-anchor="end" fill="#dc2626">false negative:</text>
+  <text x="592" y="278" font-size="16" text-anchor="end" fill="#dc2626">data is loaded, run is marked failed</text>
+
+  <!-- Time axis -->
+  <line x1="225" y1="460" x2="800" y2="460" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="225" y1="455" x2="225" y2="465" stroke="#6b7280" stroke-width="2"/>
+  <line x1="353" y1="455" x2="353" y2="465" stroke="#6b7280" stroke-width="2"/>
+  <line x1="481" y1="455" x2="481" y2="465" stroke="#6b7280" stroke-width="2"/>
+  <line x1="608" y1="455" x2="608" y2="465" stroke="#6b7280" stroke-width="2"/>
+  <line x1="736" y1="455" x2="736" y2="465" stroke="#6b7280" stroke-width="2"/>
+  <text x="225" y="484" font-size="16" text-anchor="middle" fill="#6b7280">0</text>
+  <text x="353" y="484" font-size="16" text-anchor="middle" fill="#6b7280">10</text>
+  <text x="481" y="484" font-size="16" text-anchor="middle" fill="#6b7280">20</text>
+  <text x="608" y="484" font-size="16" font-weight="bold" text-anchor="middle" fill="#dc2626">30 min</text>
+  <text x="736" y="484" font-size="16" font-weight="bold" text-anchor="middle" fill="#16a34a">~40 min</text>
+
+  <!-- Side panel -->
+  <rect x="850" y="85" width="310" height="400" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="868" y="120" font-size="20" font-weight="bold" fill="#1f2937">Why the gate fails</text>
+  <text x="868" y="158" font-size="16" font-weight="bold" fill="#1f2937">Saturday = 3× volume</text>
+  <text x="868" y="182" font-size="16" fill="#1f2937">98% of failures</text>
+  <text x="868" y="204" font-size="16" fill="#1f2937">occur on Saturdays</text>
+  <line x1="868" y1="226" x2="1142" y2="226" stroke="#6b7280" stroke-width="2" opacity="0.4"/>
+  <text x="868" y="258" font-size="16" font-weight="bold" fill="#1f2937">Raising the timeout</text>
+  <text x="868" y="280" font-size="16" fill="#1f2937">was rejected: it delays</text>
+  <text x="868" y="302" font-size="16" fill="#1f2937">downstream consumers</text>
+  <line x1="868" y1="324" x2="1142" y2="324" stroke="#6b7280" stroke-width="2" opacity="0.4"/>
+  <text x="868" y="356" font-size="16" font-weight="bold" fill="#1f2937">A fixed clock cannot</text>
+  <text x="868" y="378" font-size="16" fill="#1f2937">track a variable</text>
+  <text x="868" y="400" font-size="16" fill="#1f2937">commit time; the gate</text>
+  <text x="868" y="422" font-size="16" fill="#1f2937">measures the wrong thing</text>
+
+  <!-- Replacement -->
+  <rect x="40" y="505" width="1120" height="150" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="60" y="538" font-size="20" font-weight="bold" fill="#16a34a">Replacement: poll a durable completion record instead of holding a token</text>
+
+  <rect x="60" y="568" width="170" height="50" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="145" y="599" font-size="16" text-anchor="middle" fill="#1f2937">orchestrator</text>
+  <line x1="230" y1="593" x2="262" y2="593" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="262" y="568" width="240" height="50" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="382" y="589" font-size="16" text-anchor="middle" fill="#1f2937">poll completion record</text>
+  <text x="382" y="609" font-size="16" text-anchor="middle" fill="#6b7280">durable, written after commit</text>
+  <line x1="502" y1="593" x2="534" y2="593" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="534" y="568" width="260" height="50" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="664" y="599" font-size="16" text-anchor="middle" fill="#16a34a" font-weight="bold">record present: SUCCEEDED</text>
+
+  <text x="830" y="583" font-size="16" fill="#1f2937">No token is held and no clock</text>
+  <text x="830" y="605" font-size="16" fill="#1f2937">races the commit: a late commit</text>
+  <text x="830" y="627" font-size="16" fill="#1f2937">is late, not failed.</text>
+</svg>
